@@ -1,0 +1,25 @@
+<resources>
+    <string name="app_name">DS Global Studio</string>
+    <string name="brand_wordmark">DS GLOBAL STUDIO</string>
+    <string name="brand_tagline">Sanctuary of Daily Rituals &amp; Design</string>
+    <string name="sign_in_google">Sign in with Google</string>
+    <string name="preview_brand_film">Experience Brand Film</string>
+    <string name="nav_today">Today</string>
+    <string name="nav_hydrate">Hydrate</string>
+    <string name="nav_streaks">Streaks</string>
+    <string name="nav_reminders">Reminders</string>
+    <string name="nav_studio">Studio</string>
+    <string name="theme_obsidian_name">Imperial Obsidian</string>
+    <string name="theme_obsidian_sub">Liquid Gold &amp; Amber Bokeh</string>
+    <string name="theme_pearl_name">Ethereal Pearl</string>
+    <string name="theme_pearl_sub">Champagne Silk &amp; Blush Quartz</string>
+    <string name="theme_sapphire_name">Midnight Sapphire</string>
+    <string name="theme_sapphire_sub">Celestial Platinum &amp; Aurora</string>
+    <string name="notification_channel_name">Sanctuary Reminders</string>
+    <string name="notification_channel_desc">Gentle daily habit and hydration reminder chimes from DS Global Studio.</string>
+    <string name="empty_habits_title">Curate Your Daily Sanctuary</string>
+    <string name="empty_habits_body">Begin with a single mindful ritual or load our signature collection tailored for timeless grace and focus.</string>
+    <string name="load_signature_rituals">Load Signature Rituals</string>
+    <string name="create_ritual">New Ritual</string>
+    <string name="sign_out">Sign Out</string>
+</resources>

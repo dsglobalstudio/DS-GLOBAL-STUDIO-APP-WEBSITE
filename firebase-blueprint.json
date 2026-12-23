@@ -1,0 +1,101 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "User sanctuary preferences including daily hydration goal and selected luxury theme palette.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the owner." },
+        "displayName": { "type": "string", "description": "Display name shown in the sanctuary greeting." },
+        "dailyHydrationGoalMl": { "type": "integer", "description": "Target daily water intake in milliliters (500 to 10000)." },
+        "preferredTheme": {
+          "type": "string",
+          "enum": ["OBSIDIAN_GOLD", "PEARL_SILK", "SAPPHIRE_PLATINUM"],
+          "description": "Selected morphing luxury color theme."
+        },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp written via FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp written via FieldValue.serverTimestamp()." }
+      },
+      "required": ["userId", "displayName", "dailyHydrationGoalMl", "preferredTheme", "createdAt", "updatedAt"]
+    },
+    "Habit": {
+      "title": "Habit",
+      "description": "A daily ritual or habit tracked with one-tap check-ins and weekly streak rings.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the owner." },
+        "title": { "type": "string", "description": "Habit title (1-80 chars)." },
+        "category": {
+          "type": "string",
+          "enum": ["RITUAL", "MINDFULNESS", "MOVEMENT", "CRAFT", "REST", "NUTRITION"],
+          "description": "Sanctuary pillar category."
+        },
+        "iconKey": { "type": "string", "description": "Icon identifier mapped in Compose UI." },
+        "targetPerWeek": { "type": "integer", "description": "Weekly completion target (1 to 7 days)." },
+        "reminderTime": { "type": "string", "description": "Optional HH:mm reminder label." },
+        "completedDates": { "type": "array", "description": "List of ISO yyyy-MM-dd date strings completed (max 400)." },
+        "archived": { "type": "boolean", "description": "Whether the habit is archived." },
+        "sortOrder": { "type": "integer", "description": "Display ordering index (0 to 1000)." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp written via FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp written via FieldValue.serverTimestamp()." }
+      },
+      "required": ["userId", "title", "category", "iconKey", "targetPerWeek", "completedDates", "archived", "sortOrder", "createdAt", "updatedAt"]
+    },
+    "HydrationLog": {
+      "title": "HydrationLog",
+      "description": "Individual water intake entry logged via one-tap crystal vessel buttons.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the owner." },
+        "amountMl": { "type": "integer", "description": "Water volume in milliliters (25 to 3000)." },
+        "vesselLabel": { "type": "string", "description": "Vessel style label (1-40 chars)." },
+        "dateKey": { "type": "string", "description": "Local date key in yyyy-MM-dd format." },
+        "timeLabel": { "type": "string", "description": "Formatted time label such as 09:15 AM." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp written via FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp written via FieldValue.serverTimestamp()." }
+      },
+      "required": ["userId", "amountMl", "vesselLabel", "dateKey", "timeLabel", "createdAt", "updatedAt"]
+    },
+    "ReminderSchedule": {
+      "title": "ReminderSchedule",
+      "description": "Customizable local notification schedule synced per user.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the owner." },
+        "label": { "type": "string", "description": "Reminder title (1-60 chars)." },
+        "kind": {
+          "type": "string",
+          "enum": ["HYDRATION", "HABIT", "SANCTUARY"],
+          "description": "Reminder classification."
+        },
+        "hour": { "type": "integer", "description": "Hour of day (0 to 23)." },
+        "minute": { "type": "integer", "description": "Minute of hour (0 to 59)." },
+        "daysOfWeek": { "type": "array", "description": "ISO weekday integers 1 (Mon) to 7 (Sun)." },
+        "enabled": { "type": "boolean", "description": "Whether the notification alarm is active." },
+        "message": { "type": "string", "description": "Custom reminder copy (0-120 chars)." },
+        "requestCode": { "type": "integer", "description": "Stable PendingIntent request code." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp written via FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp written via FieldValue.serverTimestamp()." }
+      },
+      "required": ["userId", "label", "kind", "hour", "minute", "daysOfWeek", "enabled", "message", "requestCode", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/profile/{profileDocId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Per-user sanctuary settings document (always doc ID 'settings')."
+    },
+    "/users/{userId}/habits/{habitId}": {
+      "schema": { "$ref": "#/entities/Habit" },
+      "description": "Per-user daily habits and completion date arrays."
+    },
+    "/users/{userId}/hydrationLogs/{logId}": {
+      "schema": { "$ref": "#/entities/HydrationLog" },
+      "description": "Per-user hydration intake log entries."
+    },
+    "/users/{userId}/reminders/{reminderId}": {
+      "schema": { "$ref": "#/entities/ReminderSchedule" },
+      "description": "Per-user customizable reminder schedules."
+    }
+  }
+}

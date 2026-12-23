@@ -1,0 +1,6 @@
+{
+  "name": "DS Global Studio",
+  "description": "An ultra-luxurious daily habit and hydration sanctuary paired with the DS Global Studio cinematic brand film and 9 departments showcase.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
